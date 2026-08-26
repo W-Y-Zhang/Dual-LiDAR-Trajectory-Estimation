@@ -1,0 +1,30 @@
+<launch>
+
+  <!-- TODO: point this at your own data directory (see README: "Configuring your own data paths").
+       Expects <data_dir>/<bag_file>; the resulting map is saved to <data_dir>/my_map.*. -->
+  <arg name="data_dir" default="/path/to/your/data"/>
+  <arg name="bag_file" default="your_recording_clean.bag"/>
+
+  <param name="use_sim_time" value="true"/>
+
+  <node pkg="rosbag" type="play" name="play_and_save"
+        launch-prefix="bash -c &quot;
+          sleep 5;
+          $0 $@;
+          echo 'Rosbag finished. Saving map...';
+          rosrun map_server map_saver -f $(arg data_dir)/my_map;
+          echo 'Map saved!';
+        &quot;"
+        args="--clock $(arg data_dir)/$(arg bag_file)"/>
+
+  <node pkg="slam_pkg" type="scan_merger.py" name="scan_merger" output="screen"/>
+
+  <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
+    <remap from="scan" to="/scan"/>
+    <remap from="/mouse001/odometry" to="odom"/>
+    <param name="base_frame" value="base_link"/>
+    </node>
+  
+  <!-- <node pkg="rviz" type="rviz" name="rviz" output="screen"/> -->
+
+</launch>

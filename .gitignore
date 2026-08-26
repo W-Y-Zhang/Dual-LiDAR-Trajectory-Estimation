@@ -1,0 +1,16 @@
+# catkin build artifacts (regenerate with catkin_make)
+ros1_ws/build/
+ros1_ws/devel/
+ros1_ws/.catkin_workspace
+
+# raw sensor data / large binaries (not included in this repo, see README)
+*.bag
+*.pgm
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS/editor cruft
+.DS_Store

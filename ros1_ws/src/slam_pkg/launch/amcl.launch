@@ -1,0 +1,39 @@
+<launch>
+
+  <!-- TODO: point this at your own data directory (see README: "Configuring your own data paths").
+       Expects <data_dir>/my_map.yaml, <data_dir>/<bag_file>, and writes <data_dir>/<pose_out>. -->
+  <arg name="data_dir" default="/path/to/your/data"/>
+  <arg name="bag_file" default="your_recording_clean.bag"/>
+  <arg name="pose_out" default="pose_amcl.json"/>
+
+  <param name="use_sim_time" value="true"/>
+
+  <node pkg="map_server" type="map_server" name="server"
+        args="$(arg data_dir)/my_map.yaml"/>
+
+  <node pkg="rosbag" type="play" name="play_bag" output="screen"
+       args="--clock $(arg data_dir)/$(arg bag_file)">
+     <!-- <remap from="/mouse001/front_laser" to="/scan"/> -->
+    <remap from="/mouse001/odometry"   to="/odom"/>
+  </node>
+
+  <node pkg="slam_pkg" type="scan_merger.py" name="scan_merger" output="screen"/>
+  
+
+  <node pkg="amcl" type="amcl" name="amcl" output="screen">
+    <param name="odom_frame_id"  value="odom"/>
+    <param name="base_frame_id"  value="base_link"/>
+    <param name="global_frame_id" value="map"/>
+    <param name="initial_pose_x" value="1.2961806745959825"/>
+    <param name="initial_pose_y" value="2.9077876941623138"/>
+    <param name="initial_pose_a" value="0.345987"/>
+    <remap from="scan" to="/scan"/>
+    <!-- <remap from="odom" to="/odom"/> -->
+  </node>
+  <node pkg="slam_pkg" type="pose_recorder.py" name="pose_recorder" output="screen">
+    <param name="out_file" value="$(arg data_dir)/$(arg pose_out)"/>
+  </node>
+  
+<!-- <node pkg="rviz" type="rviz" name="rviz" output="screen"/> -->
+<!-- <node pkg="slam_pkg" type="laser_tf_logger.py" name="laser_tf_logger" output="screen"/> -->
+</launch>
