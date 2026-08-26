@@ -1,11 +1,17 @@
 # Two-Stage SLAM (GMapping + AMCL) vs. End-to-End FastSLAM2
 
+<p align="center">
+  <img src="fastslam2/sample_output/trajectory_comparison.png" alt="AMCL ground-truth reference and FastSLAM2 trajectory comparison" width="800">
+</p>
+
+<p align="center"><em>Stored comparison result: AMCL is used as the ground-truth reference.</em></p>
+
 This project processes the same recorded rosbag through two pipelines and compares the resulting robot pose trajectories:
 
 - **GMapping + AMCL (two-stage baseline):** builds an occupancy-grid map first, then localizes the same run against that pre-built map.
 - **FastSLAM2 with dual-LiDAR fusion:** fuses the front and rear scans, then builds the map and estimates the pose simultaneously in one pass.
 
-Both pipelines ultimately produce a pose trajectory, which is compared by `vision.py`.
+Both pipelines ultimately produce a pose trajectory. In this project, the AMCL trajectory is used as the ground-truth reference for comparison with FastSLAM2 in `vision.py`.
 
 ## GMapping + AMCL Baseline
 

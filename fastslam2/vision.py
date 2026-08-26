@@ -33,19 +33,16 @@ def read_trajectory_from_file(filepath):
 
 def plot_trajectory_comparison(reference_file, reference_label, other_trajectories, output_filename='trajectory_comparison.png'):
     """
-    NOTE: `reference_file` is typically AMCL's own pose output (pose_amcl.json) -- i.e. the
-    two-stage GMapping+AMCL pipeline's result, plotted against another pose-estimation method
-    (e.g. this project's FastSLAM2 output) in `other_trajectories`. Neither is independently-
-    verified ground truth (no motion capture/survey data was recorded for these runs), so label
-    `reference_label` accordingly (e.g. "AMCL") rather than "Ground Truth".
+    `reference_file` is AMCL's pose output (pose_amcl.json), used as the ground-truth
+    reference for the FastSLAM2 trajectory in this project.
     """
     plt.figure(figsize=(12, 10))
 
-    gt_x, gt_y = read_trajectory_from_file(reference_file)
-    if gt_x and gt_y:
-        plt.plot(gt_x, gt_y, color='black', linestyle='-', linewidth=2.5, label=reference_label)
-        plt.plot(gt_x[0], gt_y[0], 'go', markersize=10, label='Start') # 标记起点
-        plt.plot(gt_x[-1], gt_y[-1], 'ro', markersize=10, label='End')   # 标记终点
+    reference_x, reference_y = read_trajectory_from_file(reference_file)
+    if reference_x and reference_y:
+        plt.plot(reference_x, reference_y, color='black', linestyle='-', linewidth=2.5, label=reference_label)
+        plt.plot(reference_x[0], reference_y[0], 'go', markersize=10, label='Start') # 标记起点
+        plt.plot(reference_x[-1], reference_y[-1], 'ro', markersize=10, label='End')   # 标记终点
 
     #循环绘制其他需要比较的轨迹
     colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd'] 
