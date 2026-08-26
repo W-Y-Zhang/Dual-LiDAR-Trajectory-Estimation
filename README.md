@@ -1,7 +1,7 @@
 # Two-Stage SLAM (GMapping + AMCL) vs. End-to-End FastSLAM2
 
 <p align="center">
-  <img src="fastslam2/sample_output/trajectory_comparison.png" alt="AMCL ground-truth reference and FastSLAM2 trajectory comparison" width="800">
+  <img src="fastslam2/sample_output/trajectory_comparison.png" alt="AMCL ground-truth reference and FastSLAM2 trajectory comparison" width="600">
 </p>
 
 <p align="center"><em>Stored comparison result: AMCL is used as the ground-truth reference.</em></p>
